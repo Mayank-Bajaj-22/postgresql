@@ -1,0 +1,37 @@
+- Database
+    - creating, connect, listing, droping
+- CRUD 
+    - create - new table
+        - inserting data
+    - read - how to read data
+    - update data
+    - delete data
+
+
+List down existing databases
+    - SELECT datname FROM pg_database;
+    - \l
+
+Creating a new database 
+    - CREATE DATABASE <db_name>;
+
+Change a Database
+    - \c <db_name>;
+
+Deleting a Database
+    - DROP DATABASE test;
+
+CRUD Operation
+    - create
+    - read
+    - update
+    - delete
+
+- Datatypes
+
+- Constraint 
+    - primary key
+    - not null
+    - default
+    - serial
+    - unique

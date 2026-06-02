@@ -1,0 +1,339 @@
+CREATE TABLE employees (
+	emp_id SERIAL PRIMARY KEY,
+	fname VARCHAR(100) NOT NULL,
+	lname VARCHAR(100) NOT NULL,
+	email VARCHAR(100) NOT NULL UNIQUE,
+	dept VARCHAR(50),
+	salary DECIMAL(10,2) DEFAULT 30000.00,
+	hire_date DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+INSERT INTO employees (emp_id, fname, lname, email, dept, salary, hire_date)
+VALUES
+(1, 'Raj', 'Sharma', 'raj.sharma@example.com', 'IT', 50000.00, '2020-01-15'),
+(2, 'Priya', 'Singh', 'priya.singh@example.com', 'HR', 45000.00, '2019-03-22'),
+(3, 'Arjun', 'Verma', 'arjun.verma@example.com', 'IT', 55000.00, '2021-06-01'),
+(4, 'Suman', 'Patel', 'suman.patel@example.com', 'Finance', 60000.00, '2018-07-30'),
+(5, 'Kavita', 'Rao', 'kavita.rao@example.com', 'HR', 47000.00, '2020-11-10'),
+(6, 'Amit', 'Gupta', 'amit.gupta@example.com', 'Marketing', 52000.00, '2020-09-25'),
+(7, 'Neha', 'Desai', 'neha.desai@example.com', 'IT', 48000.00, '2019-05-18'),
+(8, 'Rahul', 'Kumar', 'rahul.kumar@example.com', 'IT', 53000.00, '2021-02-14'),
+(9, 'Anjali', 'Mehta', 'anjali.mehta@example.com', 'Finance', 61000.00, '2018-12-03'),
+(10, 'Vijay', 'Nair', 'vijay.nair@example.com', 'Marketing', 50000.00, '2020-04-19');
+
+SELECT * FROM employees;
+
+SELECT * FROM employees WHERE emp_id = 5;
+
+SELECT * FROM employees WHERE dept = 'HR';
+
+SELECT * FROM employees WHERE salary >= 50000;
+
+SELECT * FROM employees WHERE dept IN ('HR', 'Finance');
+
+SELECT * FROM employees WHERE dept = 'HR' OR dept = 'Finance';
+
+SELECT * FROM employees WHERE dept = 'IT' AND salary >= 55000;
+
+SELECT * FROM employees WHERE dept = 'IT' AND salary < 50000;
+
+SELECT * FROM employees WHERE salary > 65000;
+
+SELECT * FROM employees WHERE dept IN ('HR', 'IT', 'Finance');
+
+SELECT * FROM employees WHERE dept NOT IN ('HR', 'IT', 'Finance');
+
+SELECT * FROM employees WHERE salary BETWEEN 40000 AND 65000;
+
+SELECT dept FROM employees;
+
+SELECT DISTINCT dept FROM employees;
+
+SELECT * FROM employees ORDER BY fname;
+
+SELECT * FROM employees ORDER BY salary DESC;
+
+SELECT * FROM employees LIMIT 3;
+
+SELECT * FROM employees WHERE fname like 'R%';
+
+SELECT * FROM employees WHERE dept like '__';
+
+SELECT COUNT(*) FROM employees;
+
+SELECT SUM(salary) FROM employees;
+
+SELECT AVG(salary) FROM employees;
+
+SELECT MAX(salary) FROM employees;
+
+SELECT MIN(salary) FROM employees;
+
+SELECT dept FROM employees GROUP BY dept;
+
+SELECT dept, COUNT(*) FROM employees GROUP BY dept;
+
+SELECT dept, SUM(salary) FROM employees GROUP BY dept;
+
+SELECT CONCAT('Hello', 'World');
+
+SELECT CONCAT(fname, lname) FROM employees;
+
+SELECT CONCAT(fname, lname) AS fullname FROM employees;
+
+SELECT emp_id, CONCAT(fname, lname) AS fullname, dept FROM employees;
+
+SELECT emp_id, CONCAT(fname, ' ', lname) AS fullname, dept FROM employees;
+
+SELECT CONCAT_WS('-', fname, lname) FROM employees;
+
+SELECT SUBSTR('Hello World', 1, 4);
+
+SELECT REPLACE('hey buddy', 'hey', 'hello');
+
+SELECT REVERSE('Hello World');
+
+SELECT REVERSE(fname) FROM employees;
+
+SELECT LENGTH('Hello');
+
+SELECT LENGTH(fname) FROM employees;
+
+SELECT * FROM employees WHERE LENGTH(fname) > 5;
+
+SELECT UPPER(fname) FROM employees;
+
+SELECT LOWER(fname) FROM employees;
+
+SELECT LEFT('Hello World', 4);
+
+SELECT RIGHT('Hello World', 5);
+
+SELECT TRIM('          mayank   ');
+
+SELECT POSITION('om' in 'thomas');
+
+SELECT CONCAT_WS(':', emp_id, fname, lname, dept) FROM employees WHERE emp_id = 1;
+
+SELECT CONCAT_WS(' ', fname, lname) FROM employees WHERE emp_id = 1;
+
+-- Practice queries
+
+SELECT CONCAT_WS(':', emp_id, fname, lname, dept) FROM employees WHERE emp_id = 1;
+
+SELECT CONCAT_WS(':', emp_id, fname, lname, dept, salary) FROM employees WHERE emp_id = 1;
+
+SELECT CONCAT_WS(':', emp_id, fname, UPPER(dept)) FROM employees WHERE emp_id = 4;
+
+SELECT CONCAT(LEFT(dept, 1), emp_id), fname FROM employees;
+
+SELECT CONCAT(LEFT(dept, 1), emp_id, ' ', fname) FROM employees WHERE emp_id = 1 OR emp_id = 2;
+
+
+-- Practice
+-- Find Different type of departments in database?
+
+SELECT DISTINCT dept FROM employees;
+
+-- Display records with High-low salary
+
+SELECT * FROM employees ORDER BY salary DESC;
+
+--- How to see only top 3 records from a table?
+
+SELECT * FROM employees LIMIT 3;
+
+-- Show records where first name start with letter 'A'
+
+SELECT * FROM employees WHERE fname LIKE 'A%';
+
+-- Show records where length of the lname is 4 characters
+
+SELECT * FROM employees WHERE LENGTH(lname) = 4;
+
+-- Practice
+
+-- Find Total no. of employees in database?
+
+SELECT COUNT(*) FROM employees;
+
+-- Find no. of employees in each department.
+
+SELECT dept, COUNT(*) FROM employees GROUP BY dept;
+
+-- Find lowest salary paying
+
+SELECT MIN(salary) FROM employees;
+
+-- Find highest salary paying
+
+SELECT MAX(salary) FROM employees;
+
+-- Find total salary paying in Loan department?
+
+SELECT dept, SUM(salary) FROM employees GROUP BY dept HAVING dept = 'IT';
+
+-- Average salary paying in each department
+
+SELECT dept, AVG(salary) FROM employees GROUP BY dept;
+
+
+-- ALTER TABLE
+-- SELECT * FROM employees;
+
+-- adding new column
+
+ALTER TABLE employees ADD COLUMN city VARCHAR(50); 
+
+-- removing column
+
+ALTER TABLE employees DROP COLUMN city;
+
+-- renaming a cloumn
+
+ALTER TABLE employees RENAME COLUMN fname TO full_name;
+
+-- renaming a table
+
+ALTER TABLE employees RENAME TO bank_employees;
+ALTER TABLE bank_employees RENAME TO employees;
+
+-- modifying column - changing data type or adding default values 
+
+SELECT * FROM employees;
+
+ALTER TABLE employees ALTER COLUMN full_name SET DATA TYPE VARCHAR(200);
+
+ALTER TABLE employees ALTER COLUMN full_name DEFAULT 'unknown';
+
+ALTER TABLE employees ALTER COLUMN full_name SET NOT NULL;
+
+-- check constraint
+
+CREATE TABLE contacts (
+name VARCHAR(50),
+mob VARCHAR(15) UNIQUE CHECK (LENGTH(mob) >= 10)
+);
+
+INSERT INTO contacts (name, mob) VALUES 
+('mayank', 12345678900);
+
+SELECT * FROM contacts;
+
+DROP TABLE contacts;
+
+CREATE TABLE contacts (
+name VARCHAR(50),
+mob VARCHAR(15) UNIQUE,
+CONSTRAINT mob_no_less_than_10digits CHECK (LENGTH(mob) >= 10)
+)
+
+ALTER TABLE contacts DROP CONSTRAINT mob_no_less_than_10digits;
+
+ALTER TABLE contacts ADD CONSTRAINT mob_not_null CHECK (mob != null);
+
+
+-- case
+
+SELECT full_name, salary,
+CASE 
+	WHEN salary >= 50000 THEN 'High'
+	ELSE 'Low'
+END AS sal_cat
+FROM employees;
+
+SELECT * FROM employees;
+
+SELECT full_name, salary,
+CASE 
+	WHEN salary > 60000 THEN 'High'
+	WHEN salary BETWEEN 55000 AND 60000 THEN 'Mid'
+	ELSE 'Low'
+END AS sal_cat
+FROM employees;
+
+SELECT full_name, salary,
+CASE 
+	WHEN salary > 0 THEN (salary*.10)
+END AS bonus
+FROM employees;
+
+SELECT 
+CASE 
+	WHEN salary > 60000 THEN 'High'
+	WHEN salary BETWEEN 55000 AND 60000 THEN 'Mid'
+	ELSE 'Low'
+END AS sal_cat, COUNT(emp_id)
+FROM employees GROUP BY sal_cat;
+
+-- is null 
+
+SELECT * FROM employees WHERE full_name IS NULL;
+
+-- not like
+
+SELECT * FROM employees WHERE full_name NOT LIKE 'A%';
+
+
+CREATE DATABASE store_db;
+
+-- stored procedure
+
+CREATE OR REPLACE PROCEDURE update_emp_salary(
+	p_employee_id INT,
+	p_new_salary NUMERIC
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+	UPDATE employees
+	SET salary = p_new_salary
+	WHERE emp_id = p_employee_id;
+END;
+$$;
+
+SELECT * FROM employees;
+
+CALL update_emp_salary(9, 65000);
+
+CREATE OR REPLACE PROCEDURE add_employee(    
+	p_emp_id INT,
+	p_fname VARCHAR,    
+	p_lname VARCHAR,    
+	p_email VARCHAR,    
+	p_dept VARCHAR,    
+	p_salary NUMERIC
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN    
+	INSERT INTO employees (emp_id, full_name, lname, email, dept, salary)    
+	VALUES (
+	p_emp_id, p_fname, p_lname, p_email, p_dept, p_salary);
+END;
+$$;
+
+CALL add_employee(11, 'Mayank', 'Bajaj', 'mayank@gmail.com', 'IT', 3000000);
+
+
+-- USER DEFINED FUNCTION
+
+CREATE OR REPLACE FUNCTION dept_max_sal_emp(dept_name VARCHAR) 
+RETURNS TABLE(emp_id INT, fname VARCHAR, salary NUMERIC)
+AS $$ 
+BEGIN
+	RETURN QUERY
+	SELECT 
+		e.emp_id, e.full_name, e.salary
+	FROM
+		employees e
+	WHERE 
+		e.dept = dept_name
+		AND e.salary = (
+			SELECT MAX(emp.salary) FROM employees AS emp WHERE emp.dept = dept_name
+		);
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM dept_max_sal_emp('IT');
+
